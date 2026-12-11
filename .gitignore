@@ -1,0 +1,12 @@
+# Repository-wide ignores (project-specific rules live in each project's own .gitignore)
+node_modules/
+.env
+.env.*
+!.env.example
+__pycache__/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
