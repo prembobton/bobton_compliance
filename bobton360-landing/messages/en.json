@@ -1,0 +1,652 @@
+{
+  "meta": {
+    "title": "Bobton360",
+    "titleTemplate": "%s | Bobton360",
+    "description": "Bobton360 compliance platform",
+    "titles": {
+      "bookDemo": "Book a demo",
+      "privacy": "Privacy Policy",
+      "terms": "Terms and Conditions",
+      "forgotPassword": "Forgot password",
+      "newPassword": "Create a new password",
+      "enterCode": "Enter your code",
+      "onboarding": "Onboarding",
+      "applicationSubmitted": "Application submitted",
+      "signIn": "Sign in",
+      "signUp": "Create your workspace",
+      "verifyEmail": "Verify your email",
+      "alerts": "Alerts",
+      "billing": "Plans & billing",
+      "support": "Support",
+      "addClient": "Add client",
+      "clients": "Clients",
+      "clientOnboarding": "Client onboarding",
+      "client": "Client",
+      "amlScreening": "AML screening",
+      "screeningReport": "Screening report",
+      "dashboard": "Dashboard",
+      "edd": "Enhanced due diligence",
+      "quickScreening": "Quick AML Screening",
+      "convertToClient": "Convert to client",
+      "profileSettings": "Profile settings",
+      "organisationOverview": "Overview",
+      "strReports": "STR reports",
+      "transactions": "Transactions",
+      "changePassword": "Choose a new password",
+      "newTransaction": "New transaction",
+      "transaction": "Transaction",
+      "employees": "Employees",
+      "employee": "Employee",
+      "roles": "Roles & permissions",
+      "role": "Role",
+      "newRole": "New role",
+      "appearanceSettings": "Appearance",
+      "onboardingPackages": "Choose your package",
+      "onboardingCheckout": "Checkout",
+      "billingCheckout": "Choose a new plan"
+    }
+  },
+  "site": {
+    "name": "Bobton360",
+    "signIn": "Sign in",
+    "footer": "© Bobton360. Compliance, simplified.",
+    "mainNav": "Main",
+    "openMenu": "Open menu",
+    "themeLight": "Switch to light theme",
+    "themeDark": "Switch to dark theme",
+    "nav": {
+      "platform": "Platform",
+      "modules": "Modules",
+      "reporting": "Reporting",
+      "pricing": "Pricing",
+      "faq": "FAQ"
+    },
+    "footerTagline": "The compliance and financial-crime platform for UAE banks, exchange houses, fintechs and DNFBPs.",
+    "footerColumns": {
+      "modules": "Modules",
+      "product": "Product",
+      "account": "Account"
+    },
+    "footerLinks": {
+      "kyc": "KYC & KYB",
+      "transactions": "Transaction monitoring",
+      "alerts": "Alerts & cases",
+      "edd": "Enhanced due diligence",
+      "str": "STR & goAML reporting",
+      "integrations": "Integrations",
+      "pricing": "Pricing & plans",
+      "faq": "FAQ",
+      "signIn": "Sign in",
+      "signUp": "Create a workspace",
+      "forgot": "Reset password",
+      "bookDemo": "Book a demo"
+    },
+    "copyright": "© {year} Bobton360. All rights reserved.",
+    "residency": "Data hosted in the UAE",
+    "madeFor": "Built for UAE AML/CFT compliance",
+    "bookDemo": "Book a demo"
+  },
+  "landing": {
+    "eyebrow": "Built for UAE AML/CFT obligations",
+    "title": "Stay ahead of financial crime with",
+    "titleAccent": "intelligent compliance",
+    "subtitle": "Onboard customers, monitor transactions, investigate alerts and file STRs to the UAE FIU — in one secure, audit-ready workspace.",
+    "primary": "Create your workspace",
+    "secondary": "Explore the modules",
+    "trust": "No card required · UAE data residency · Bank-grade encryption",
+    "preview": {
+      "label": "Product preview",
+      "overview": "Compliance overview",
+      "today": "Today",
+      "riskScore": "Portfolio risk score",
+      "riskLevel": "Low residual risk",
+      "screened": "Screened today",
+      "pending": "Pending review",
+      "alerts": "Live alerts",
+      "viewAll": "View all",
+      "alert1": "Structuring pattern",
+      "alert1Meta": "AED 54,000 · 6 cash deposits",
+      "alert2": "PEP match",
+      "alert2Meta": "Individual · Dubai",
+      "alert3": "Sanctions hit cleared",
+      "alert3Meta": "False positive · UN list",
+      "high": "High",
+      "review": "Review",
+      "cleared": "Cleared",
+      "verified": "Customer verified",
+      "emiratesId": "Emirates ID",
+      "tradeLicence": "Trade licence",
+      "liveness": "Liveness",
+      "strTitle": "STR submitted",
+      "strMeta": "goAML · Ref. STR-2026-0412",
+      "flagged": "Flagged",
+      "volume": "Monitored volume",
+      "volumeValue": "AED 12.8M"
+    },
+    "stats": {
+      "lead": "Helping UAE regulated entities stay examination-ready",
+      "onboarding": {
+        "value": "70%",
+        "label": "Faster customer onboarding"
+      },
+      "monitoring": {
+        "value": "24/7",
+        "label": "Real-time transaction monitoring"
+      },
+      "audit": {
+        "value": "100%",
+        "label": "Decisions with a full audit trail"
+      }
+    },
+    "why": {
+      "eyebrow": "Why Bobton360",
+      "title": "Built for everyday compliance confidence",
+      "subtitle": "A risk-based programme your board, your MLRO and your regulator can all rely on.",
+      "screening": {
+        "title": "Real-time screening",
+        "body": "Sanctions, PEP and adverse-media checks against the UN Consolidated List, the UAE Local Terrorist List and global watchlists."
+      },
+      "risk": {
+        "title": "Risk-based approach",
+        "body": "Dynamic customer risk scoring that adapts to geography, product, channel and behaviour — and explains every score."
+      },
+      "audit": {
+        "title": "Regulator-ready evidence",
+        "body": "Every decision, override and document is time-stamped and attributable, ready for CBUAE examinations and internal audit."
+      }
+    },
+    "solutions": {
+      "eyebrow": "Platform solutions",
+      "title": "Capabilities across the compliance lifecycle",
+      "subtitle": "From the first onboarding check to the examiner's visit — every control connected in one platform.",
+      "lifecycle": "Compliance lifecycle",
+      "capabilityCount": "{count, plural, one {# capability} other {# capabilities}}",
+      "stages": {
+        "onboarding": "Onboarding",
+        "screening": "Screening",
+        "monitoring": "Monitoring",
+        "reporting": "Reporting",
+        "intelligence": "Intelligence",
+        "services": "Services"
+      },
+      "items": {
+        "onboarding": {
+          "title": "Customer Onboarding",
+          "body": "Streamlined digital onboarding with document capture and validation."
+        },
+        "kyc": {
+          "title": "KYC / KYB / UBO Management",
+          "body": "Identify customers, businesses and ultimate beneficial owners."
+        },
+        "cdd": {
+          "title": "Customer Due Diligence",
+          "body": "CDD workflows with risk scoring and evidence retention."
+        },
+        "edd": {
+          "title": "Enhanced Due Diligence",
+          "body": "EDD for higher-risk customers with deeper investigation."
+        },
+        "screening": {
+          "title": "AML Screening",
+          "body": "Screen against sanctions, PEP and adverse-media sources."
+        },
+        "risk": {
+          "title": "Customer Risk Assessment",
+          "body": "Configurable risk scoring across customer segments."
+        },
+        "monitoring": {
+          "title": "Transaction Monitoring",
+          "body": "Detect unusual activity through configurable rules."
+        },
+        "cases": {
+          "title": "Alerts & Case Management",
+          "body": "Triage, investigate and resolve alerts in one workspace."
+        },
+        "str": {
+          "title": "STR Support",
+          "body": "Tools to support suspicious transaction report preparation."
+        },
+        "audit": {
+          "title": "Audit Readiness",
+          "body": "Maintain evidence and trails for examinations and audits."
+        },
+        "analytics": {
+          "title": "Advanced Analytics",
+          "body": "Dashboards and reports across compliance operations."
+        },
+        "assistant": {
+          "title": "AI Compliance Assistant",
+          "body": "An assistant to help summarise cases and draft content."
+        },
+        "managed": {
+          "title": "Managed Compliance Services",
+          "body": "Optional managed services for screening, alerts and reviews."
+        }
+      },
+      "managedBadge": "Optional add-on",
+      "managedCta": "Talk to our team",
+      "stepOf": "Step {step} of {total}",
+      "summaries": {
+        "onboarding": "Know exactly who you are dealing with — individuals, businesses and their beneficial owners — from day one.",
+        "screening": "Check every customer against sanctions, PEP and adverse-media sources, and score their risk consistently.",
+        "monitoring": "Watch activity continuously and route anything unusual into one investigation workspace.",
+        "reporting": "Prepare suspicious transaction reports and keep the evidence examiners expect to see.",
+        "intelligence": "Turn compliance operations into insight, with an assistant that does the heavy lifting.",
+        "services": "Extend your team with optional managed services when volumes peak."
+      },
+      "stageLabel": "Stage",
+      "cta": "Start your free trial"
+    },
+    "modules": {
+      "eyebrow": "Modules",
+      "title": "Every control your compliance team needs",
+      "subtitle": "Seven connected modules share one customer record, one risk model and one audit trail.",
+      "kyc": {
+        "title": "KYC & KYB onboarding",
+        "body": "Verify individuals with Emirates ID and liveness, and businesses with trade licences and ultimate beneficial owners — in minutes, not days.",
+        "applicant": "New applicant",
+        "company": "Al Noor Trading LLC",
+        "steps": {
+          "licence": "Trade licence verified",
+          "ubo": "UBOs identified (3)",
+          "screening": "Sanctions & PEP screening",
+          "risk": "Risk assessment"
+        },
+        "riskMedium": "Medium",
+        "inProgress": "In progress"
+      },
+      "transactions": {
+        "title": "Transaction monitoring",
+        "body": "Rules and behavioural models watch every transfer, cash deposit and remittance in real time.",
+        "flaggedTxn": "Outbound wire · AED 185,000",
+        "flaggedMeta": "High-risk jurisdiction rule",
+        "chart": "Flagged transactions, last 7 days"
+      },
+      "alerts": {
+        "title": "Alerts & case management",
+        "body": "Prioritised queues, four-eyes review and SLA tracking keep every alert moving.",
+        "open": "Open",
+        "investigating": "Investigating",
+        "escalated": "Escalated"
+      },
+      "edd": {
+        "title": "Enhanced due diligence",
+        "body": "Guided EDD for high-risk customers: source of wealth, source of funds and senior-management approval.",
+        "items": {
+          "wealth": "Source of wealth",
+          "funds": "Source of funds",
+          "approval": "Senior management approval"
+        }
+      },
+      "str": {
+        "title": "STR & goAML reporting",
+        "body": "Draft, review and export STRs, SARs and FFRs in the UAE FIU's goAML format."
+      },
+      "integrations": {
+        "title": "Connects to the systems you already run",
+        "body": "Stream customers and transactions from your core banking system, screen against your data providers and report straight to the regulator.",
+        "cta": "See all integrations",
+        "connected": "Connected",
+        "items": {
+          "core": {
+            "name": "Core banking",
+            "meta": "Real-time customer & transaction feed"
+          },
+          "uaepass": {
+            "name": "UAE PASS",
+            "meta": "Digital identity & e-signature"
+          },
+          "goaml": {
+            "name": "goAML",
+            "meta": "UAE FIU report submission"
+          },
+          "watchlists": {
+            "name": "Watchlist data",
+            "meta": "Sanctions, PEP & adverse media"
+          },
+          "payments": {
+            "name": "Payment gateway",
+            "meta": "Card & merchant transactions"
+          },
+          "openfinance": {
+            "name": "Open Finance",
+            "meta": "Account & payment data"
+          },
+          "swift": {
+            "name": "SWIFT messages",
+            "meta": "MT103 / ISO 20022 screening"
+          },
+          "registry": {
+            "name": "Company registries",
+            "meta": "Trade licence look-ups"
+          }
+        }
+      }
+    },
+    "reporting": {
+      "eyebrow": "Regulatory reporting",
+      "title": "From alert to goAML filing in one flow",
+      "body": "Investigators build the case, the MLRO approves it and Bobton360 produces a submission-ready goAML report — with the evidence trail attached.",
+      "points": {
+        "draft": "Auto-drafted STR narratives",
+        "fourEyes": "Four-eyes MLRO approval",
+        "xml": "goAML XML export",
+        "freeze": "Funds-freeze (FFR) workflow"
+      },
+      "cta": "Start your free trial",
+      "metrics": {
+        "types": {
+          "value": "5",
+          "label": "goAML report types"
+        },
+        "time": {
+          "value": "2.4 days",
+          "label": "Average time to file"
+        },
+        "retention": {
+          "value": "5 years",
+          "label": "Record retention"
+        }
+      },
+      "card": {
+        "label": "Reports this quarter",
+        "value": "128",
+        "delta": "+18% vs last quarter",
+        "recent": "Recent submissions",
+        "submitted": "Submitted",
+        "approved": "Approved",
+        "draft": "Draft",
+        "footer": "All reports reviewed by the MLRO before submission"
+      }
+    },
+    "regulatory": {
+      "eyebrow": "Regulatory alignment",
+      "quote": "Designed around the UAE AML/CFT framework — so your evidence is ready before the examiner asks for it.",
+      "caption": "Mapped to the requirements our customers report against",
+      "chips": {
+        "cbuae": "Central Bank of the UAE",
+        "fiu": "UAE FIU · goAML",
+        "fatf": "FATF Recommendations",
+        "ltl": "UAE Local Terrorist List",
+        "pdpl": "UAE PDPL"
+      }
+    },
+    "industries": {
+      "eyebrow": "Industries served",
+      "title": "Designed for regulated and high-risk sectors",
+      "subtitle": "Purpose-built controls for the businesses that carry AML/CFT obligations in the UAE.",
+      "sectors": {
+        "dnfbp": "DNFBP",
+        "financial": "Financial institution"
+      },
+      "items": {
+        "realEstate": {
+          "title": "Real Estate Companies / Brokers",
+          "body": "Onboarding and monitoring for property transactions."
+        },
+        "gold": {
+          "title": "Gold & Jewellery",
+          "body": "Due diligence and screening for high-value precious goods."
+        },
+        "csp": {
+          "title": "Corporate Services Providers",
+          "body": "KYB and UBO identification for company formation clients."
+        },
+        "law": {
+          "title": "Law Firms",
+          "body": "Client due diligence and matter-level risk assessment."
+        },
+        "audit": {
+          "title": "Audit & Accounting Firms",
+          "body": "Compliance controls for regulated professional services."
+        },
+        "insurance": {
+          "title": "Insurance",
+          "body": "Underwriting and claims screening with risk monitoring."
+        }
+      },
+      "cta": "Don't see your sector? We configure Bobton360 for any regulated business.",
+      "ctaLink": "Talk to us"
+    },
+    "pricing": {
+      "eyebrow": "Pricing & plans",
+      "title": "Plans that scale with your compliance programme",
+      "subtitle": "Transparent pricing with no hidden fees. Every plan includes UAE data residency and a full audit trail.",
+      "monthly": "Monthly",
+      "annual": "Annual",
+      "save": "Save {percent}%",
+      "billing": "Billing period",
+      "perMonth": "per month, excl. VAT",
+      "billedAnnually": "per month, billed annually",
+      "custom": "Custom",
+      "customNote": "Tailored to your volumes",
+      "popular": "Most popular",
+      "includes": "Includes",
+      "cta": "Get started",
+      "ctaEnterprise": "Talk to sales",
+      "note": "You can upgrade, downgrade or cancel at any time.",
+      "plans": {
+        "essentials": {
+          "name": "Essentials",
+          "for": "For fintechs and DNFBPs getting started",
+          "features": {
+            "a": "Up to 500 KYC & KYB checks / month",
+            "b": "Sanctions & PEP screening",
+            "c": "Standard transaction rules",
+            "d": "goAML STR export",
+            "e": "Email support"
+          }
+        },
+        "professional": {
+          "name": "Professional",
+          "for": "For growing banks and exchange houses",
+          "features": {
+            "a": "Everything in Essentials",
+            "b": "Up to 5,000 checks / month",
+            "c": "Real-time transaction monitoring",
+            "d": "Alert & case management",
+            "e": "EDD workflows & priority support"
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise",
+          "for": "For large and multi-entity institutions",
+          "features": {
+            "a": "Unlimited checks and entities",
+            "b": "Dedicated UAE hosting",
+            "c": "Core banking & API integrations",
+            "d": "SSO and custom roles",
+            "e": "Dedicated compliance success manager"
+          }
+        }
+      },
+      "frequencies": {
+        "Monthly": "Monthly",
+        "Quarterly": "Quarterly",
+        "Annually": "Annual"
+      },
+      "per": {
+        "Monthly": "/ month",
+        "Quarterly": "/ quarter",
+        "Annually": "/ year"
+      },
+      "saveUpTo": "Save up to {percent}%",
+      "currency": "Currency",
+      "perMonthEquivalent": "≈ {amount} / month",
+      "plusTax": "plus {taxes}",
+      "noTax": "Tax included where applicable",
+      "setupFee": "{amount} one-time setup fee",
+      "notOffered": "Not offered {frequency}",
+      "offeredAs": "Available: {frequencies}",
+      "seePrice": "See {frequency} price",
+      "currencyFor": "Currency for {name}",
+      "agreement": {
+        "badge": "Your agreement",
+        "kicker": "Enterprise · agreed with you",
+        "reference": "Agreement {reference}",
+        "asAgreed": "As agreed",
+        "asAgreedNote": "Pricing is set out in your agreement",
+        "cta": "Contact your account team",
+        "support": "Support"
+      },
+      "clients": "{count, plural, one {# client} other {# clients}}",
+      "clientsLabel": "{count, plural, one {client} other {clients}}",
+      "unlimitedClients": "Unlimited clients",
+      "storageLabel": "secure storage",
+      "unlimited": "Unlimited",
+      "featureCount": "{count, plural, one {# feature} other {# features}}",
+      "topUp": "Top-ups",
+      "topUpHint": "Need more? Buy extra without changing your plan.",
+      "trial": {
+        "title": "Start with a {days}-day free trial",
+        "description": "Try Bobton360 with your own team. No card needed.",
+        "cta": "Start free trial",
+        "badge": "{days}-day trial",
+        "noCard": "No card needed · nothing charged"
+      },
+      "choose": "Choose {name}",
+      "current": "Your choice",
+      "free": "Free",
+      "forDays": "for {days} days",
+      "clientsTile": "Clients",
+      "storageTile": "Storage",
+      "moreFeatures": "{count, plural, one {Show # more feature} other {Show # more features}}",
+      "fewerFeatures": "Show fewer features",
+      "topUpLegend": "Can be topped up any time",
+      "madeForYou": "Made for you",
+      "carryForward": "{percent}% carries forward",
+      "carryForwardHint": "{percent}% of what is left unused moves to your next plan when the period ends or you switch.",
+      "carouselLabel": "Plans",
+      "carouselPrev": "Previous plan",
+      "carouselNext": "Next plan",
+      "carouselGoTo": "Show {name}",
+      "allFeatures": "Everything in {name}",
+      "closeFeatures": "Close"
+    },
+    "demo": {
+      "eyebrow": "Book a demo",
+      "title": "See how Bobton360 fits your compliance programme",
+      "subtitle": "Get a personalised walkthrough with our team: your sector, your obligations and the workflows you run every day.",
+      "points": {
+        "tailored": "Tailored to your industry and regulator",
+        "live": "Live walkthrough of KYC/KYB, screening, monitoring and goAML reporting",
+        "free": "No account, card or commitment needed"
+      },
+      "cta": "Book a demo",
+      "note": "Takes under 2 minutes",
+      "stepsTitle": "How it works",
+      "steps": {
+        "request": {
+          "title": "Send your request",
+          "body": "Tell us about your organisation and what you'd like to see."
+        },
+        "contact": {
+          "title": "We get in touch",
+          "body": "Our team contacts you to agree a convenient date and time."
+        },
+        "walkthrough": {
+          "title": "Your live demo",
+          "body": "A guided session on Bobton360, with time for your questions."
+        }
+      }
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Frequently asked questions",
+      "subtitle": "Everything you need to know about running your compliance programme on Bobton360.",
+      "items": {
+        "q1": {
+          "q": "Who is Bobton360 built for?",
+          "a": "Banks, exchange houses, payment and fintech companies, insurers and DNFBPs licensed in the UAE that must meet AML/CFT obligations."
+        },
+        "q2": {
+          "q": "Where is our data stored?",
+          "a": "Customer and transaction data is hosted in UAE data centres, encrypted in transit and at rest, and isolated per organisation."
+        },
+        "q3": {
+          "q": "Can we file STRs to goAML directly?",
+          "a": "Bobton360 produces goAML-compatible reports (STR, SAR, FFR, PNMR and HRC) for your MLRO to review and submit."
+        },
+        "q4": {
+          "q": "How does sanctions screening work?",
+          "a": "Customers and counterparties are screened at onboarding and re-screened automatically whenever a list changes."
+        },
+        "q5": {
+          "q": "Can we onboard corporate customers (KYB)?",
+          "a": "Yes. Verify trade licences, map shareholding structures and identify every ultimate beneficial owner."
+        },
+        "q6": {
+          "q": "Does it integrate with our core banking system?",
+          "a": "Yes. Use our REST APIs and webhooks, or a batch file feed, to stream customers and transactions in real time."
+        },
+        "q7": {
+          "q": "How are monitoring rules configured?",
+          "a": "Start from a UAE-specific rule library, then tune thresholds and scenarios with a full change history."
+        },
+        "q8": {
+          "q": "How quickly can we go live?",
+          "a": "Most teams start screening within a day. Full transaction-monitoring integrations typically take two to six weeks."
+        }
+      },
+      "contactTitle": "Have a different question?",
+      "contactBody": "Our UAE compliance specialists usually reply within one business day.",
+      "contactCta": "Book a walkthrough"
+    },
+    "cta": {
+      "eyebrow": "Get started",
+      "title": "Ready to become examination-ready?",
+      "titleAccent": "Launch your workspace today.",
+      "body": "Set up your organisation in minutes. We review every new workspace before it goes live.",
+      "primary": "Create your workspace",
+      "secondary": "Sign in",
+      "bookDemo": "Book a demo"
+    },
+    "bookDemo": "Book a demo",
+    "application": {
+      "status": {
+        "Submitted": "Under review",
+        "InProgress": "Application in progress",
+        "Rejected": "Changes requested"
+      },
+      "action": {
+        "Submitted": "View application status",
+        "InProgress": "Continue application",
+        "Rejected": "Update application"
+      },
+      "title": {
+        "Submitted": "Your application is under review",
+        "SubmittedNamed": "Welcome back, {name}. Your application is under review.",
+        "InProgress": "Finish your application",
+        "InProgressNamed": "Welcome back, {name}. Let's finish your application.",
+        "Rejected": "Your application needs changes",
+        "RejectedNamed": "Welcome back, {name}. Your application needs changes."
+      },
+      "body": {
+        "Submitted": "Our compliance team is reviewing the application for {company}. There's nothing more you need to do; we'll email you as soon as a decision has been made.",
+        "InProgress": "Your progress for {company} is saved. Complete the remaining steps and submit the application for review.",
+        "Rejected": "Our review team has asked for changes to the application for {company}. Read the reason, update your details or documents and submit it again."
+      },
+      "steps": {
+        "submitted": "Submitted",
+        "review": "Compliance review",
+        "decision": "Decision by email"
+      },
+      "reference": "Registration reference",
+      "submittedOn": "Submitted on",
+      "resubmittedOn": "Resubmitted on",
+      "signOut": "Sign out",
+      "band": {
+        "title": {
+          "Submitted": "Sit tight — your workspace is almost ready.",
+          "InProgress": "You're a few steps away from your workspace.",
+          "Rejected": "A few changes and you're back in review."
+        },
+        "body": {
+          "Submitted": "Once {company} is approved you'll sign in to your own Bobton360 workspace. Meanwhile, you can follow your application at any time.",
+          "InProgress": "Pick up where you left off: everything you entered for {company} has been saved.",
+          "Rejected": "Update the application for {company} as requested and resubmit it for another review."
+        }
+      }
+    }
+  }
+}

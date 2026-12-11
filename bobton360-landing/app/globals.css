@@ -1,0 +1,722 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+/*
+ * The app shell's own large-screen breakpoint (sidebar column vs drawer), on the real screen width: 64em is 64rem in a
+ * media query, but lib/responsive-scale.ts only rescales rem breakpoints, so a larger text size (ADR-111) never turns a
+ * laptop's sidebar into a drawer; the shell collapses it to icons instead.
+ */
+@custom-variant shell (@media (min-width: 64em));
+/* A large and tall screen: the employee panel keeps its full-size header there; phones, tablets and short laptop windows get a compact one. */
+@custom-variant roomy (@media (min-width: 64rem) and (min-height: 48rem));
+
+@theme inline {
+  /* --font-urbanist (root layout) is the Latin face; --font-arabic (IBM Plex Sans Arabic) draws the Arabic glyphs it lacks. */
+  --font-sans:
+    var(--font-urbanist), var(--font-arabic), "Segoe UI Variable Text", "Segoe UI", ui-sans-serif,
+    system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-heading: var(--heading);
+  --color-surface-raised: var(--surface-raised);
+  --color-success: var(--success);
+  --color-success-strong: var(--success-strong);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-critical: var(--critical);
+  --color-critical-soft: var(--critical-soft);
+  --color-info: var(--info);
+  --color-info-strong: var(--info-strong);
+  --color-info-soft: var(--info-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  /* The sidebar's "more links" arrows: a slight bob toward the hidden links (app-shell.tsx). */
+  --animate-nudge-up: nudge-up 1.6s ease-in-out infinite;
+  --animate-nudge-down: nudge-down 1.6s ease-in-out infinite;
+  @keyframes nudge-up {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-2px);
+    }
+  }
+  @keyframes nudge-down {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(2px);
+    }
+  }
+
+  /* The active stage's segment of the AML screening progress bar (indeterminate: no percentage is known). */
+  @keyframes screening-indeterminate {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(200%);
+    }
+  }
+
+  /* Magic UI: Animated Shiny Text (the AML screening progress). */
+  --animate-shiny-text: shiny-text 8s infinite;
+  @keyframes shiny-text {
+    0%,
+    90%,
+    100% {
+      background-position: calc(-100% - var(--shiny-width)) 0;
+    }
+    30%,
+    60% {
+      background-position: calc(100% + var(--shiny-width)) 0;
+    }
+  }
+
+  /* Magic UI: Shimmer Button (a light travelling round a button's edge; shimmer-button.tsx). */
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+  @keyframes shimmer-slide {
+    to {
+      transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+  @keyframes spin-around {
+    0% {
+      transform: translateZ(0) rotate(0);
+    }
+    15%,
+    35% {
+      transform: translateZ(0) rotate(90deg);
+    }
+    65%,
+    85% {
+      transform: translateZ(0) rotate(270deg);
+    }
+    100% {
+      transform: translateZ(0) rotate(360deg);
+    }
+  }
+
+  /* The auth screens' showcase (showcase-stage.tsx): pieces come forward out of the background, then bob slowly. */
+  --animate-pop-from-depth: pop-from-depth 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes pop-from-depth {
+    0% {
+      opacity: 0;
+      transform: translateY(24px) scale(0.6);
+      filter: blur(12px);
+    }
+    65% {
+      opacity: 1;
+      transform: translateY(0) scale(1.04);
+      filter: blur(0);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+  /* Data moving along the showcase's connector lines: a dashed stroke whose dashes travel. */
+  --animate-flow: flow 1.6s linear infinite;
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -32;
+    }
+  }
+  /* A ring or line drawing itself in (the path carries pathLength="1" and a dash of 1). */
+  --animate-draw: draw 1.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  /* A progress bar filling to its own width (scaleX from the start edge). */
+  --animate-fill-bar: fill-bar 1.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+  @keyframes fill-bar {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  /* A light sweeping across a card once in a while. */
+  --animate-sheen: sheen 7s ease-in-out infinite;
+  @keyframes sheen {
+    0%,
+    60% {
+      transform: translateX(-120%) skewX(-18deg);
+    }
+    85%,
+    100% {
+      transform: translateX(220%) skewX(-18deg);
+    }
+  }
+}
+
+/*
+ * BOBTON360 STANDARD PRODUCT PALETTE — the only colour source for every app (customer portal, back office,
+ * public site). Rules: white / light grey stay the dominant background; Deep Navy is the corporate colour;
+ * Professional Blue is the interactive colour; Emerald marks success / verified states; amber and red are
+ * status colours only, never decorative; critical red is reserved for genuine critical conditions; status is
+ * never communicated by colour alone (always a text label, and an icon where it helps).
+ */
+:root {
+  /* Primary brand */
+  --palette-navy: #0b1f3a;
+  --palette-blue: #2563eb;
+  --palette-blue-hover: #1d4ed8;
+  --palette-blue-soft: #eff6ff;
+  /* Compliance / success. Emerald is 2.5:1 on white: icons and dots only, text uses Deep Emerald. */
+  --palette-emerald: #10b981;
+  --palette-emerald-deep: #047857;
+  --palette-emerald-soft: #ecfdf5;
+  /* Neutrals. Muted text is 2.6:1 on white: placeholders and decoration only, never readable text. */
+  --palette-white: #ffffff;
+  --palette-page: #f8fafc;
+  --palette-neutral: #f1f5f9;
+  --palette-border: #e2e8f0;
+  --palette-muted-text: #94a3b8;
+  --palette-secondary-text: #64748b;
+  --palette-primary-text: #0f172a;
+  /* Status / risk. Amber is 3:1 and red 4.4:1 on their soft backgrounds: icon + border colour, not small text. */
+  --palette-amber: #d97706;
+  --palette-amber-soft: #fffbeb;
+  --palette-red: #dc2626;
+  --palette-red-soft: #fef2f2;
+  --palette-critical: #991b1b;
+  --palette-critical-soft: #fee2e2;
+
+  /* Semantic tokens (what components use). The interactive ones take a saved appearance's --theme-* colours
+     (ADR-111, lib/appearance.ts) and fall back to the palette, so nothing changes until a look is saved. */
+  --radius: 0.75rem;
+  --background: var(--palette-page);
+  --foreground: var(--palette-primary-text);
+  --card: var(--palette-white);
+  --card-foreground: var(--palette-primary-text);
+  --popover: var(--palette-white);
+  --popover-foreground: var(--palette-primary-text);
+  --primary: var(--theme-primary, var(--palette-blue));
+  --primary-hover: var(--theme-primary-hover, var(--palette-blue-hover));
+  --primary-foreground: var(--palette-white);
+  --secondary: var(--palette-neutral);
+  --secondary-foreground: var(--palette-primary-text);
+  --muted: var(--palette-neutral);
+  --muted-foreground: var(--palette-secondary-text);
+  --subtle-foreground: var(--palette-muted-text);
+  --accent: var(--theme-accent, var(--palette-blue-soft));
+  --accent-foreground: var(--theme-accent-foreground, var(--palette-blue-hover));
+  --navy: var(--palette-navy);
+  --navy-foreground: var(--palette-white);
+  /* Headings: Deep Navy on light surfaces, near-white on dark ones. */
+  --heading: var(--palette-navy);
+  /* Slightly lifted surface for nested panels inside cards. */
+  --surface-raised: var(--palette-page);
+  --success: var(--palette-emerald);
+  --success-strong: var(--palette-emerald-deep);
+  --success-soft: var(--palette-emerald-soft);
+  --warning: var(--palette-amber);
+  --warning-soft: var(--palette-amber-soft);
+  --destructive: var(--palette-red);
+  --destructive-soft: var(--palette-red-soft);
+  --critical: var(--palette-critical);
+  --critical-soft: var(--palette-critical-soft);
+  --info: var(--palette-blue);
+  --info-strong: var(--palette-blue-hover);
+  --info-soft: var(--palette-blue-soft);
+  --border: var(--palette-border);
+  --input: var(--palette-border);
+  --ring: var(--theme-primary, var(--palette-blue));
+  --sidebar: var(--palette-white);
+  --sidebar-foreground: var(--palette-primary-text);
+  --sidebar-primary: var(--theme-primary, var(--palette-blue));
+  --sidebar-primary-foreground: var(--palette-white);
+  --sidebar-accent: var(--theme-accent, var(--palette-blue-soft));
+  --sidebar-accent-foreground: var(--theme-accent-foreground, var(--palette-blue-hover));
+  --sidebar-border: var(--palette-border);
+  --sidebar-ring: var(--theme-primary, var(--palette-blue));
+}
+
+/*
+ * DARK THEME — same palette roles, re-stepped for a Deep Navy canvas (not an automatic inversion). Surfaces are
+ * navy-tinted rather than neutral grey so the corporate colour carries through; Professional Blue is lifted one
+ * step (blue-500) so it keeps 4.5:1 as text on the card surface; status colours use their 400 steps for the same
+ * reason, and their soft fills become low-alpha tints of the hue.
+ */
+.dark {
+  --background: #060d1a;
+  --foreground: #e6edf7;
+  --card: #0c1729;
+  --card-foreground: #e6edf7;
+  --popover: #0f1c31;
+  --popover-foreground: #e6edf7;
+  --primary: var(--theme-primary-dark, #3b82f6);
+  --primary-hover: var(--theme-primary-hover-dark, #2563eb);
+  --primary-foreground: #ffffff;
+  --secondary: #15243b;
+  --secondary-foreground: #e6edf7;
+  --muted: #13213a;
+  --muted-foreground: #94a3b8;
+  --subtle-foreground: #64748b;
+  --accent: var(--theme-accent-dark, rgb(59 130 246 / 0.14));
+  --accent-foreground: var(--theme-accent-foreground-dark, #93c5fd);
+  --navy: #132a4d;
+  --navy-foreground: #ffffff;
+  --heading: #f1f5fb;
+  --surface-raised: #101d33;
+  --success: #34d399;
+  --success-strong: #6ee7b7;
+  --success-soft: rgb(16 185 129 / 0.14);
+  --warning: #fbbf24;
+  --warning-soft: rgb(245 158 11 / 0.14);
+  --destructive: #f87171;
+  --destructive-soft: rgb(239 68 68 / 0.14);
+  --critical: #fca5a5;
+  --critical-soft: rgb(220 38 38 / 0.22);
+  --info: #60a5fa;
+  --info-strong: #93c5fd;
+  --info-soft: rgb(59 130 246 / 0.14);
+  --border: #1c2c45;
+  --input: #22344f;
+  --ring: var(--theme-primary-dark, #3b82f6);
+  --sidebar: var(--theme-sidebar-dark, #0a1424);
+  --sidebar-foreground: #e6edf7;
+  /* The active sidebar pill stays Professional Blue: white text on it keeps a 5.2:1 contrast (WCAG AA). */
+  --sidebar-primary: var(--theme-primary-hover-dark, #2563eb);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--theme-accent-dark, rgb(59 130 246 / 0.14));
+  --sidebar-accent-foreground: var(--theme-sidebar-accent-foreground-dark, #bfdbfe);
+  --sidebar-border: #1c2c45;
+  --sidebar-ring: var(--theme-primary-dark, #3b82f6);
+  color-scheme: dark;
+}
+
+/* Both themes: the sidebar's secondary text (links, group labels, the account's role) reads a little whiter. */
+.sidebar-surface.dark {
+  --muted-foreground: #d3dcea;
+}
+
+/*
+ * Light theme: the sidebar card is a Deep Navy panel. It carries the `dark` class (app-shell.tsx), so everything in it
+ * uses the dark tokens; this swaps the flat dark fill for a navy gradient. `--sidebar` is its middle tone.
+ */
+html:not(.dark) .sidebar-surface {
+  --sidebar: var(--theme-sidebar, #0b1d4f);
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.08);
+  background-image: linear-gradient(
+    170deg,
+    var(--theme-sidebar-from, #12307a) 0%,
+    var(--theme-sidebar, #0b1d4f) 48%,
+    var(--theme-sidebar-to, #071233) 100%
+  );
+}
+
+@layer base {
+  /*
+   * Root size: every Tailwind size (text, spacing, radius) is in rem, so this one value scales the whole UI, and
+   * percentages still follow the user's own browser font setting. It changes smoothly with the screen width, never in
+   * jumps, at one rate everywhere (0.15vw: about 0.15px for every 100px), on every page:
+   *   phones / tablets / touch screens  14px up to a ~530px screen (comfortable touch targets), then 14.4px at 768px,
+   *                                     14.7px at 1024px and at most 15px on the largest tablets
+   *   mouse (laptop / desktop)          see the (pointer: fine) rule below: 12.8px up to a ~1070px window, then
+   *                                     0.4px more for every 100px, to at most 18px
+   * The public pages marked with data-landing-scale (the landing page, book a demo, privacy and terms) follow it below
+   * 1300px and take their own 0.6px steps from there (below).
+   * A saved appearance (ADR-111) scales it with --font-scale (1 by default) or fixes it with --font-px. On a phone a
+   * larger size is capped at 4.375vw (14px on a 320px screen), so the layout never gets less room than a 320px screen
+   * at the default size.
+   */
+  html {
+    font-size: min(
+      var(
+        --font-px,
+        clamp(
+          calc(87.5% * var(--font-scale, 1)),
+          calc((82.5% + 0.15vw) * var(--font-scale, 1)),
+          calc(93.75% * var(--font-scale, 1))
+        )
+      ),
+      max(87.5%, 4.375vw)
+    );
+    /*
+     * Always keep the scrollbar's room, so a page that becomes short enough to lose its scrollbar (e.g. a filter or
+     * search with no results) keeps the same width and nothing shifts sideways.
+     */
+    scrollbar-gutter: stable;
+  }
+  /*
+   * The page already keeps the scrollbar's room (above), so when a dialog, side panel or menu locks the scroll, the
+   * lock must not add that room again as a margin on the body: that shifted and squeezed the whole page.
+   */
+  html body[data-scroll-locked] {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+  /*
+   * With a mouse (laptop / desktop) the workspace grows with the screen from about 1100px, 0.4px for every 100px: 12.8px
+   * up to a ~1070px window, 13.6px at 1280px, 14.3px at 1440px, 16.2px at 1920px and at most 18px from about 2370px, so
+   * text and components (everything is in rem) keep their proportions on large screens instead of reading small.
+   */
+  @media (pointer: fine) {
+    html {
+      font-size: var(
+        --font-px,
+        clamp(
+          calc(80% * var(--font-scale, 1)),
+          calc((53.2% + 0.4vw) * var(--font-scale, 1)),
+          calc(112.5% * var(--font-scale, 1))
+        )
+      );
+    }
+    /* The public pages keep their own gentler growth (and their larger steps from 1300px, below). */
+    html:has([data-landing-scale]) {
+      font-size: var(
+        --font-px,
+        clamp(
+          calc(80% * var(--font-scale, 1)),
+          calc((70.4% + 0.15vw) * var(--font-scale, 1)),
+          calc(93.75% * var(--font-scale, 1))
+        )
+      );
+    }
+  }
+  /*
+   * Pages marked with data-landing-scale (the landing page, book a demo, privacy and terms): from a 1300px wide screen
+   * the root size steps up 0.6px for every further 100px (13px at 1300px, 14.2px at 1536px, 16.6px at 1900px, 20.8px
+   * at 2600px and wider), so the whole page (text, spacing, widths, all in rem) grows on large screens instead of
+   * reading small. Percentages keep the user's own browser font setting.
+   * The landing page alone (data-landing-wide) also widens its max-w-7xl columns (header, sections, footer) there, to
+   * 92% of the screen up to 96rem, so 1400-1600px screens are not left with wide empty margins on both sides.
+   */
+  @media (min-width: 1300px) {
+    html:has([data-landing-scale]) {
+      font-size: 81.25%; /* 13px */
+    }
+    html:has([data-landing-wide]) {
+      --container-7xl: min(92vw, 96rem);
+    }
+  }
+  @media (min-width: 1400px) {
+    html:has([data-landing-scale]) {
+      font-size: 85%; /* 13.6px */
+    }
+  }
+  @media (min-width: 1500px) {
+    html:has([data-landing-scale]) {
+      font-size: 88.75%; /* 14.2px */
+    }
+  }
+  @media (min-width: 1600px) {
+    html:has([data-landing-scale]) {
+      font-size: 92.5%; /* 14.8px */
+    }
+  }
+  @media (min-width: 1700px) {
+    html:has([data-landing-scale]) {
+      font-size: 96.25%; /* 15.4px */
+    }
+  }
+  @media (min-width: 1800px) {
+    html:has([data-landing-scale]) {
+      font-size: 100%; /* 16px */
+    }
+  }
+  @media (min-width: 1900px) {
+    html:has([data-landing-scale]) {
+      font-size: 103.75%; /* 16.6px */
+    }
+  }
+  @media (min-width: 2000px) {
+    html:has([data-landing-scale]) {
+      font-size: 107.5%; /* 17.2px */
+    }
+  }
+  @media (min-width: 2100px) {
+    html:has([data-landing-scale]) {
+      font-size: 111.25%; /* 17.8px */
+    }
+  }
+  @media (min-width: 2200px) {
+    html:has([data-landing-scale]) {
+      font-size: 115%; /* 18.4px */
+    }
+  }
+  @media (min-width: 2300px) {
+    html:has([data-landing-scale]) {
+      font-size: 118.75%; /* 19px */
+    }
+  }
+  @media (min-width: 2400px) {
+    html:has([data-landing-scale]) {
+      font-size: 122.5%; /* 19.6px */
+    }
+  }
+  @media (min-width: 2500px) {
+    html:has([data-landing-scale]) {
+      font-size: 126.25%; /* 20.2px */
+    }
+  }
+  @media (min-width: 2600px) {
+    html:has([data-landing-scale]) {
+      font-size: 130%; /* 20.8px */
+    }
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+  ::placeholder {
+    color: var(--subtle-foreground);
+  }
+  ::selection {
+    background-color: var(--accent);
+    color: var(--heading);
+  }
+}
+
+/*
+ * Base UI locks page scroll with `scrollbar-gutter: stable` so nothing shifts, which leaves the scrollbar's space
+ * empty to the right of a right-side drawer (fixed layers stop at it). Paint that strip in the drawer's colour so
+ * the panel visually reaches the window edge (ADR-084). <body> fills the window, so nothing else shows it.
+ */
+html:has([data-slot="drawer-popup"][data-swipe-direction="right"]) {
+  background-color: var(--popover);
+}
+/* The same for a right-side panel (Sheet), e.g. Raise a ticket or an employee's form: paint the strip in its colour. */
+html:has([data-slot="sheet-content"][data-state="open"]) {
+  background-color: var(--background);
+}
+
+/*
+ * Auth screens' brand panel (SignUpShowcase): its content is sized for laptop screens, so on larger screens it is
+ * zoomed in steps to keep filling the panel. Each step needs the height as well as the width, so the panel (one
+ * viewport tall) never overflows on a wide but short window.
+ */
+@utility showcase-scale {
+  @media (min-width: 1600px) and (min-height: 860px) {
+    zoom: 1.15;
+  }
+  @media (min-width: 1900px) and (min-height: 1000px) {
+    zoom: 1.35;
+  }
+  @media (min-width: 2300px) and (min-height: 1200px) {
+    zoom: 1.75;
+  }
+  @media (min-width: 3000px) and (min-height: 1500px) {
+    zoom: 2.25;
+  }
+}
+
+/*
+ * The brand panel's workflow mock-up grows further than the text around it, to fill the space between the headline
+ * and the bottom strip. Each step needs the panel width (about 51% of the window) for the mock-up and its floating
+ * tags, and the window height for the mock-up plus the headline and strip at their own scale, so it never overflows.
+ * Later steps win.
+ */
+@utility showcase-figure-scale {
+  @media (min-width: 1380px) and (min-height: 690px) {
+    zoom: 1.1;
+  }
+  @media (min-width: 1485px) and (min-height: 720px) {
+    zoom: 1.2;
+  }
+  @media (min-width: 1590px) and (min-height: 755px) {
+    zoom: 1.3;
+  }
+  @media (min-width: 1695px) and (min-height: 825px) {
+    zoom: 1.4;
+  }
+  @media (min-width: 1800px) and (min-height: 860px) {
+    zoom: 1.5;
+  }
+  @media (min-width: 1905px) and (min-height: 890px) {
+    zoom: 1.6;
+  }
+  @media (min-width: 2010px) and (min-height: 975px) {
+    zoom: 1.7;
+  }
+  @media (min-width: 2115px) and (min-height: 1010px) {
+    zoom: 1.8;
+  }
+  @media (min-width: 2220px) and (min-height: 1045px) {
+    zoom: 1.9;
+  }
+  @media (min-width: 2330px) and (min-height: 1080px) {
+    zoom: 2;
+  }
+  @media (min-width: 2540px) and (min-height: 1245px) {
+    zoom: 2.2;
+  }
+  @media (min-width: 2750px) and (min-height: 1310px) {
+    zoom: 2.4;
+  }
+  @media (min-width: 3170px) and (min-height: 1570px) {
+    zoom: 2.8;
+  }
+  @media (min-width: 3590px) and (min-height: 1710px) {
+    zoom: 3.2;
+  }
+}
+
+/*
+ * Workspace backdrop (AppShell): a soft Professional Blue glow from the top edge over a faint square grid that fades
+ * out down the page. Fixed, so it stays put while the content scrolls over it. Built from the palette tokens with
+ * alpha (no new colours); the glow is stronger on the dark canvas, where it is the only light.
+ */
+.app-backdrop {
+  --backdrop-glow: color-mix(in oklab, var(--primary) 16%, transparent);
+  --backdrop-glow-soft: color-mix(in oklab, var(--primary) 8%, transparent);
+  --backdrop-line: color-mix(in oklab, var(--foreground) 6%, transparent);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 42% at 50% -6%, var(--backdrop-glow), transparent 72%),
+    radial-gradient(28% 26% at 88% -4%, var(--backdrop-glow-soft), transparent 70%),
+    var(--background);
+}
+.dark .app-backdrop {
+  --backdrop-glow: color-mix(in oklab, var(--primary) 32%, transparent);
+  --backdrop-glow-soft: color-mix(in oklab, var(--primary) 12%, transparent);
+  --backdrop-line: color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+.app-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--backdrop-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--backdrop-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, black 10%, transparent 80%);
+}
+
+/*
+ * Diagonal hatching for feature cards that sit on the workspace backdrop (welcome / hero banners): a texture that
+ * reads as different from the backdrop's square grid, so the two never compete. Pair it with a mask to fade it out.
+ */
+@utility bg-hatch {
+  background-image: repeating-linear-gradient(135deg, var(--border) 0 1px, transparent 1px 9px);
+}
+
+/*
+ * Theme switch (ThemeToggle): the browser's default cross-fade is replaced by the circle reveal the toggle animates
+ * itself, so both snapshots stay fully opaque and unblended.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/*
+ * Right to left (Arabic). Unlayered, so these win over the utilities.
+ * - Icons that mean forward / back / exit point the other way. Lucide names the icon in its class; `transform`
+ *   composes with Tailwind's own translate / rotate / scale properties.
+ * - Letter-spacing breaks the joins between Arabic letters, so `tracking-*` is neutralised in Arabic.
+ */
+[dir="rtl"]
+  :is(
+    .lucide-arrow-left,
+    .lucide-arrow-right,
+    .lucide-arrow-up-right,
+    .lucide-chevron-left,
+    .lucide-chevron-right,
+    .lucide-chevrons-left,
+    .lucide-chevrons-right,
+    .lucide-panel-left-open,
+    .lucide-panel-left-close,
+    .lucide-log-in,
+    .lucide-log-out,
+    .lucide-send
+  ) {
+  transform: scaleX(-1);
+}
+:lang(ar) [class*="tracking-"] {
+  letter-spacing: normal;
+}
+
+@layer base {
+  /*
+   * Truncated text in a right-to-left page takes its direction from its own content, so an English name in an Arabic
+   * table is cut at its own end ("Gold Trading…", not "…ld Trading LLC"), while still aligned like its column.
+   */
+  [dir="rtl"] .truncate {
+    unicode-bidi: plaintext;
+    text-align: match-parent;
+  }
+}
+
+/*
+ * Help content written in the admin app's rich-text editor (the landing page's FAQ answers): headings, lists,
+ * emphasis and images, shown as they were written. Same look as the admin app's preview.
+ */
+@layer components {
+  .help-content { line-height: 1.65; overflow-wrap: anywhere; }
+  .help-content > * + * { margin-top: 0.75em; }
+  .help-content h1 { font-size: 1.6em; font-weight: 700; line-height: 1.25; color: var(--foreground); }
+  .help-content h2 { font-size: 1.35em; font-weight: 700; line-height: 1.3; color: var(--foreground); }
+  .help-content h3 { font-size: 1.2em; font-weight: 600; line-height: 1.35; color: var(--foreground); }
+  .help-content h4 { font-size: 1.05em; font-weight: 600; color: var(--foreground); }
+  .help-content h5 { font-size: 1em; font-weight: 600; color: var(--foreground); }
+  .help-content h6 { font-size: 0.9em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .help-content ul { list-style: disc; padding-inline-start: 1.5em; }
+  .help-content ol { list-style: decimal; padding-inline-start: 1.5em; }
+  .help-content li + li { margin-top: 0.25em; }
+  .help-content b, .help-content strong { font-weight: 600; color: var(--foreground); }
+  .help-content u { text-decoration: underline; }
+  .help-content blockquote { border-inline-start: 3px solid var(--border); padding-inline-start: 1em; }
+  .help-content img { max-width: 100%; height: auto; border-radius: 0.5rem; }
+}

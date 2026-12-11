@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bobton360-landing",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "bobton360-landing", "run", "dev"],
+      "port": 3100
+    }
+  ]
+}
