@@ -39,8 +39,8 @@ export function SiteNav() {
       }`}
     >
       <div className="container-page">
-        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-6 py-4">
-          <Link to="/" className="flex items-center min-w-0" aria-label="Bobton Compliance Solutions — Home">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[auto_1fr_auto] items-center gap-4 lg:gap-6 py-3 sm:py-4">
+          <Link to="/" className="flex items-center min-w-0 justify-self-start" aria-label="Bobton Compliance Solutions — Home">
             <img
               src={logoSvg}
               alt="Bobton Compliance Solutions"
@@ -50,23 +50,23 @@ export function SiteNav() {
             />
           </Link>
 
-          <nav className="hidden lg:flex items-center justify-center gap-1">
+          <nav className="hidden lg:flex items-center justify-center gap-0.5 xl:gap-1">
             {NAV.map((n) => (
               <Link
                 key={n.id}
                 to={n.to ?? "/"}
                 hash={n.to || n.id === "home" ? undefined : n.id}
-                className="px-4 py-2 text-sm font-medium text-muted-foreground rounded-md hover:text-primary hover:bg-brand-soft/60 transition-colors"
+                className="whitespace-nowrap px-2.5 xl:px-4 py-2 text-sm font-medium text-muted-foreground rounded-md hover:text-primary hover:bg-brand-soft/60 transition-colors"
               >
                 {n.label}
               </Link>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-self-end gap-2">
             <Link
               to="/" hash="contact"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-md gradient-brand text-brand-foreground shadow-soft hover:shadow-elegant transition-all hover:-translate-y-0.5"
+              className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-2 text-sm font-semibold rounded-md gradient-brand text-brand-foreground shadow-soft hover:shadow-elegant transition-all hover:-translate-y-0.5"
             >
               Contact Us
               <ArrowRight className="h-4 w-4" />
@@ -85,18 +85,26 @@ export function SiteNav() {
 
         {open && (
           <div id="mobile-navigation" className="lg:hidden pb-4 animate-fade-in">
-            <div className="flex flex-col gap-1 rounded-xl border border-border bg-card p-2 shadow-card">
+            <div className="flex max-h-[calc(100dvh-6rem)] flex-col gap-1 overflow-y-auto rounded-xl border border-border bg-card p-2 shadow-card">
               {NAV.map((n) => (
                 <Link
                   key={n.id}
                   to={n.to ?? "/"}
                   hash={n.to || n.id === "home" ? undefined : n.id}
                   onClick={() => setOpen(false)}
-                  className="text-left px-4 py-2.5 text-sm font-medium text-foreground rounded-md hover:bg-brand-soft"
+                  className="text-left px-4 py-3 text-base font-medium text-foreground rounded-md hover:bg-brand-soft"
                 >
                   {n.label}
                 </Link>
               ))}
+              <Link
+                to="/" hash="contact"
+                onClick={() => setOpen(false)}
+                className="sm:hidden mt-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 text-base font-semibold rounded-md gradient-brand text-brand-foreground shadow-soft"
+              >
+                Contact Us
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         )}

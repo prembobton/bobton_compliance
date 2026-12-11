@@ -220,7 +220,7 @@ function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
           <div className="text-center lg:text-left">
             <Reveal>
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-border bg-card/80 backdrop-blur px-6 py-2.5 text-[18px] leading-none font-semibold text-primary shadow-soft">
+              <span className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap rounded-full border border-border bg-card/80 backdrop-blur px-4 sm:px-6 py-2 sm:py-2.5 text-sm sm:text-[18px] leading-none font-semibold text-primary shadow-soft">
                 <span className="grid h-2 w-2 rounded-full bg-success" />
                 <Sparkles className="h-4 w-4 text-brand" />
                 Bobton360 &nbsp;|&nbsp; 🚀 Launching Soon

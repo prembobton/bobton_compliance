@@ -193,11 +193,11 @@ export function IndustriesSection() {
                         </li>
                       ))}
                     </ul>
-                    {ind.name === "Real Estate" && <Link to="/industries/real-estate" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand underline underline-offset-4">Explore Real Estate AML<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
-                    {ind.name === "Gold & Jewellery" && <Link to="/industries/gold-jewellery" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand underline underline-offset-4">Explore Gold & Jewellery AML<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
-                    {ind.name === "Corporate Service Providers" && <Link to="/industries/corporate-service-providers" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand underline underline-offset-4">Explore Corporate Services AML<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
-                    {ind.name === "Law Firms" && <Link to="/industries/law-firms" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand underline underline-offset-4">Explore Law Firm AML<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
-                    {ind.name === "Audit & Accounting Firms" && <Link to="/industries/audit-firms" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand underline underline-offset-4">Explore Audit & Accounting AML<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
+                    {ind.name === "Real Estate" && <Link to="/industries/real-estate" className="mt-3 inline-flex items-center gap-2 py-2 text-sm font-semibold text-brand underline underline-offset-4">Explore Real Estate AML<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
+                    {ind.name === "Gold & Jewellery" && <Link to="/industries/gold-jewellery" className="mt-3 inline-flex items-center gap-2 py-2 text-sm font-semibold text-brand underline underline-offset-4">Explore Gold & Jewellery AML<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
+                    {ind.name === "Corporate Service Providers" && <Link to="/industries/corporate-service-providers" className="mt-3 inline-flex items-center gap-2 py-2 text-sm font-semibold text-brand underline underline-offset-4">Explore Corporate Services AML<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
+                    {ind.name === "Law Firms" && <Link to="/industries/law-firms" className="mt-3 inline-flex items-center gap-2 py-2 text-sm font-semibold text-brand underline underline-offset-4">Explore Law Firm AML<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
+                    {ind.name === "Audit & Accounting Firms" && <Link to="/industries/audit-firms" className="mt-3 inline-flex items-center gap-2 py-2 text-sm font-semibold text-brand underline underline-offset-4">Explore Audit & Accounting AML<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
                   </div>
                 </article>
               </Reveal>

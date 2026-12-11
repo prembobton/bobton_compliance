@@ -298,7 +298,7 @@ export function ContactSection() {
                       <p className="text-sm font-semibold text-primary">Mobile</p>
                       <a
                         href="tel:+971505070281"
-                        className="text-sm text-muted-foreground hover:text-brand transition-colors"
+                        className="inline-block py-1 text-sm text-muted-foreground hover:text-brand transition-colors"
                       >
                         +971 50 507 0281
                       </a>
@@ -310,7 +310,7 @@ export function ContactSection() {
                     </span>
                     <div>
                       <p className="text-sm font-semibold text-primary">Email</p>
-                      <a href="mailto:info@bobtoncompliance.com" className="text-sm text-muted-foreground hover:text-brand transition-colors">
+                      <a href="mailto:info@bobtoncompliance.com" className="inline-block py-1 text-sm text-muted-foreground hover:text-brand transition-colors">
                         info@bobtoncompliance.com
                       </a>
                     </div>

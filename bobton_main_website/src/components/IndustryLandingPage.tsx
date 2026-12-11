@@ -47,7 +47,7 @@ export function IndustryLandingPage({ page, image }: { page: IndustryPage; image
         <img src={image} alt={page.alt} width={1024} height={768} className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 -z-10 bg-background/90" />
         <div className="container-page">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-brand"><Link to="/" className="underline underline-offset-4">Bobton Compliance Solutions</Link><ArrowRight className="size-4" aria-hidden="true" /><span className="text-muted-foreground">{page.name}</span></nav>
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-brand"><Link to="/" className="inline-block py-1 underline underline-offset-4">Bobton Compliance Solutions</Link><ArrowRight className="size-4" aria-hidden="true" /><span className="text-muted-foreground">{page.name}</span></nav>
           <div className="mt-6"><span className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-soft px-4 py-2 text-sm font-semibold text-brand"><span className="size-2 rounded-full bg-brand" />Launching Soon</span></div>
           <h1 className="mt-6 max-w-4xl text-3xl sm:text-5xl font-extrabold leading-tight tracking-normal text-primary">AML Compliance Software for {page.audience} in the UAE</h1>
           <p className="mt-6 text-xl sm:text-2xl font-bold tracking-normal text-primary">Support {page.name} AML Compliance with Bobton360</p>

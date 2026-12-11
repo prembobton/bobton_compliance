@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "bobton360-landing", "run", "dev"],
       "port": 3100
+    },
+    {
+      "name": "bobton-main-website",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "bobton_main_website", "run", "dev"],
+      "port": 8080
     }
   ]
 }

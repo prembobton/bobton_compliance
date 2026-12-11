@@ -52,13 +52,13 @@ export function SiteFooter() {
               Quick Links
             </h3>
             <div className="mt-3 h-px w-10 bg-white/25" />
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4 space-y-1">
               {NAV.map((n) => (
                 <li key={n.id}>
                   <Link
                     to={n.id === "careers" ? "/careers" : n.id === "bobton360" ? "/bobton360" : "/"}
                     hash={n.id === "careers" || n.id === "bobton360" || n.id === "home" ? undefined : n.id}
-                    className="group inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors"
+                    className="group inline-flex items-center gap-2 py-1.5 text-sm text-white/70 hover:text-white transition-colors"
                   >
                     <span className="h-px w-3 bg-white/40 group-hover:w-6 group-hover:bg-white transition-all" />
                     {n.label}
@@ -142,7 +142,7 @@ export function SiteFooter() {
 
       <div className="relative border-t border-white/10">
         <div className="container-page py-6">
-          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-0">
             {[
               { to: "privacy-policy", label: "Privacy Policy" },
               { to: "terms-of-use", label: "Terms of Use" },
@@ -155,7 +155,7 @@ export function SiteFooter() {
                 <Link
                   to="/legal/$doc"
                   params={{ doc: l.to }}
-                  className="text-xs text-white/70 hover:text-white transition-colors"
+                  className="inline-block py-2 text-xs text-white/70 hover:text-white transition-colors"
                 >
                   {l.label}
                 </Link>

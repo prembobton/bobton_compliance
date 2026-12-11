@@ -174,7 +174,7 @@ export function HeroDashboard() {
                   <k.icon className="h-3.5 w-3.5" />
                 </span>
                 <p className="mt-1.5 text-sm font-bold text-primary leading-none">{k.value}</p>
-                <p className="mt-1 text-[9.5px] text-muted-foreground leading-tight">{k.label}</p>
+                <p className="mt-1 text-[11px] sm:text-[9.5px] text-muted-foreground leading-tight">{k.label}</p>
               </div>
             ))}
           </div>
@@ -190,9 +190,10 @@ export function HeroDashboard() {
               <Donut />
             </div>
           </div>
-          <div className="space-y-3">
-            <div className="rounded-2xl border border-border bg-card p-4 shadow-soft">
-              <div className="flex items-center justify-between">
+          {/* side by side on phones to keep the mockup compact; stacked inside the sm two-column layout */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-1">
+            <div className="min-w-0 rounded-2xl border border-border bg-card p-3 sm:p-4 shadow-soft">
+              <div className="flex items-center justify-between gap-2">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   Compliance Trend
                 </p>
@@ -200,8 +201,8 @@ export function HeroDashboard() {
               </div>
               <LineChart />
             </div>
-            <div className="rounded-2xl border border-border bg-card p-4 shadow-soft">
-              <div className="flex items-center justify-between">
+            <div className="min-w-0 rounded-2xl border border-border bg-card p-3 sm:p-4 shadow-soft">
+              <div className="flex items-center justify-between gap-2">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   Monthly AML Checks
                 </p>
@@ -214,7 +215,8 @@ export function HeroDashboard() {
 
         {/* progress + monitoring */}
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-2xl border border-border bg-card p-4 shadow-soft space-y-3">
+          {/* secondary panels are hidden on phones so the illustration doesn't dominate the hero */}
+          <div className="hidden sm:block rounded-2xl border border-border bg-card p-4 shadow-soft space-y-3">
             {PROGRESS.map((p) => (
               <div key={p.label}>
                 <div className="flex items-center justify-between text-[10.5px]">
@@ -260,7 +262,7 @@ export function HeroDashboard() {
         </div>
 
         {/* footer strip */}
-        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+        <div className="mt-3 hidden sm:grid gap-3 sm:grid-cols-3">
           <div className="rounded-xl border border-border bg-card p-3 shadow-soft">
             <p className="flex items-center gap-1.5 text-[10.5px] font-semibold text-primary">
               <Activity className="h-3.5 w-3.5 text-brand" /> Transaction Monitoring

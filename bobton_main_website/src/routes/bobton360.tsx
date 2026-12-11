@@ -101,7 +101,7 @@ function Bobton360Page() {
         <img src={platformImage} alt="Illustration of an AML compliance workstation with customer records and monitoring dashboards" width={1200} height={1000} className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 -z-10 bg-background/90" />
         <div className="container-page">
-          <Link to="/" className="text-sm font-medium text-brand underline underline-offset-4">Bobton Compliance Solutions</Link>
+          <Link to="/" className="inline-block py-1 text-sm font-medium text-brand underline underline-offset-4">Bobton Compliance Solutions</Link>
           <div className="mt-5 sm:mt-7"><span className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-soft px-4 py-2 text-sm font-semibold text-brand"><span className="h-2 w-2 rounded-full bg-brand" />Launching Soon</span></div>
           <h1 className="mt-6 max-w-4xl text-3xl sm:text-5xl font-extrabold leading-tight tracking-normal text-primary">Bobton360 — AML Compliance Software for UAE Businesses</h1>
           <p className="mt-6 max-w-3xl text-base sm:text-lg text-foreground leading-relaxed">Bobton360 is an integrated AML compliance platform designed to help businesses manage customer due diligence, AML screening, risk assessments, transaction monitoring, alerts and compliance workflows through a unified system.</p>
